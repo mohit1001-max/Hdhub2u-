@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HDHub2U — discover movie information, reviews, trailers and official viewing options.">
+<title>HDHub2U | Movies & Series</title>
+<style>
+:root{--bg:#090b10;--panel:#141a25;--muted:#9aa6b8;--red:#ed3947;--line:#283142}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font:15px Arial,sans-serif}
+.wrap{max-width:1150px;margin:auto;padding:0 22px}header{border-bottom:1px solid var(--line);background:#0b0e15;position:sticky;top:0}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:25px;font-weight:900;text-decoration:none;color:white}.logo b{color:var(--red)}
+nav{display:flex;gap:22px}nav a{color:#c3cada;text-decoration:none;font-size:14px}
+.hero{padding:58px 0 42px;background:radial-gradient(ellipse at 85% 15%,#4b1c29,transparent 42%),linear-gradient(120deg,#151c2b,#090b10 68%)}
+.kicker{color:#ff7780;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.03;margin:14px 0;max-width:700px}
+.hero p{color:#b6c0cf;max-width:620px;line-height:1.7}
+.search{display:flex;gap:10px;max-width:650px;margin-top:24px}input{flex:1;min-width:0;background:#111824;border:1px solid #354054;border-radius:9px;padding:15px;color:white;font-size:15px}
+button{cursor:pointer;border:0;border-radius:9px;background:var(--red);color:white;font-weight:bold;padding:0 20px}
+.note{font-size:12px;color:#9aa6b8;margin-top:15px}
+main{padding:32px 0 60px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-size:22px;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filter{background:#141a25;border:1px solid var(--line);color:#c4ccda;padding:9px 14px;border-radius:30px;font-size:12px}
+.filter.active{background:#381b23;border-color:#8c3541;color:white}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.poster{height:215px;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,var(--a),var(--b));position:relative;isolation:isolate}
+.poster:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#fff;opacity:.13;right:-60px;top:-65px;z-index:-1}
+.poster strong{font-size:21px;line-height:1.05;text-shadow:0 2px 8px #000}
+.meta{padding:12px}.meta h3{font-size:14px;margin:0 0 7px}.meta p{font-size:12px;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:10px;color:#ff9da5;background:#351a22;padding:5px 8px;border-radius:5px;font-size:10px}
+.info{margin-top:38px;border:1px solid var(--line);border-radius:12px;padding:20px;color:#aeb8c8;background:#0e131c;line-height:1.65;font-size:13px}
+footer{border-top:1px solid var(--line);padding:23px 0;color:#8792a4;font-size:12px}
+.empty{display:none;color:var(--muted);padding:25px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:13px 0}nav{order:2;width:100%;overflow:auto;padding-bottom:5px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.poster{height:185px}.hero{padding:42px 0 30px}.search{flex-direction:column}.search button{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">HD<b>Hub</b>2U</a>
+<nav><a href="#">Home</a><a href="#catalogue">Movies</a><a href="#catalogue">Web Series</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="kicker">Discover · Explore · Watch legally</div>
+<h1>Find your next<br>favourite story.</h1>
+<p>Explore movie information, genres, reviews, trailers and official places to watch — all in one simple catalogue.</p>
+<div class="search"><input id="q" type="search" placeholder="Search movies or series..." aria-label="Search titles"><button id="searchBtn">Search</button></div>
+<div class="note">HDHub2U demo · Sample titles and artwork are illustrative.</div></div></section>
+<main class="wrap" id="catalogue"><div class="heading"><h2>Explore titles</h2><span style="color:#8994a6;font-size:12px">Browse the catalogue</span></div>
+<div class="filters" id="filters">
+<button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Bollywood">Bollywood</button><button class="filter" data-cat="Hollywood">Hollywood</button><button class="filter" data-cat="South">South</button><button class="filter" data-cat="Series">Web Series</button></div>
+<div class="grid" id="grid">
+<article class="card" data-cat="Hollywood" data-title="The Last Horizon"><div class="poster" style="--a:#3d536e;--b:#111827"><strong>THE LAST<br>HORIZON</strong></div><div class="meta"><h3>The Last Horizon</h3><p>2025 · Sci-Fi · Hollywood</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Bollywood" data-title="Monsoon Letters"><div class="poster" style="--a:#8b4e46;--b:#261b2c"><strong>MONSOON<br>LETTERS</strong></div><div class="meta"><h3>Monsoon Letters</h3><p>2024 · Drama · Bollywood</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="South" data-title="Shadow Protocol"><div class="poster" style="--a:#55504a;--b:#171b24"><strong>SHADOW<br>PROTOCOL</strong></div><div class="meta"><h3>Shadow Protocol</h3><p>2025 · Thriller · South</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Series" data-title="The Blue Room"><div class="poster" style="--a:#25616b;--b:#101a2d"><strong>THE BLUE<br>ROOM</strong></div><div class="meta"><h3>The Blue Room</h3><p>2025 · Mystery · Series</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Bollywood" data-title="City of Dreams"><div class="poster" style="--a:#a16a32;--b:#34202c"><strong>CITY OF<br>DREAMS</strong></div><div class="meta"><h3>City of Dreams</h3><p>2023 · Romance · Bollywood</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Hollywood" data-title="Beyond the Valley"><div class="poster" style="--a:#53634a;--b:#19232b"><strong>BEYOND<br>THE VALLEY</strong></div><div class="meta"><h3>Beyond the Valley</h3><p>2024 · Adventure · Hollywood</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="South" data-title="Red Earth"><div class="poster" style="--a:#914b36;--b:#251a20"><strong>RED<br>EARTH</strong></div><div class="meta"><h3>Red Earth</h3><p>2024 · Action · South</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Series" data-title="Northbound"><div class="poster" style="--a:#647a9a;--b:#1b263b"><strong>NORTH<br>BOUND</strong></div><div class="meta"><h3>Northbound</h3><p>2025 · Adventure · Series</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Bollywood" data-title="Paper Kingdom"><div class="poster" style="--a:#78624a;--b:#2a2430"><strong>PAPER<br>KINGDOM</strong></div><div class="meta"><h3>Paper Kingdom</h3><p>2023 · Drama · Bollywood</p><span class="tag">Details & trailer</span></div></article>
+<article class="card" data-cat="Hollywood" data-title="Orbit Nine"><div class="poster" style="--a:#584a83;--b:#141a31"><strong>ORBIT<br>NINE</strong></div><div class="meta"><h3>Orbit Nine</h3><p>2025 · Sci-Fi · Hollywood</p><span class="tag">Details & trailer</span></div></article>
+</div><div class="empty" id="empty">No matching titles found. Try another search.</div>
+<section class="info" id="about"><b>About this demo</b><br>HDHub2U is a sample movie-discovery website. It contains illustrative catalogue entries only; it does not host or provide copyrighted movie files. Add only content, trailers and viewing links you own or are authorized to share.</section>
+</main><footer><div class="wrap">© 2026 HDHub2U Demo · Movie discovery, information and authorized viewing links.</div></footer>
+<script>
+let category='All';
+const cards=[...document.querySelectorAll('.card')], q=document.getElementById('q'), empty=document.getElementById('empty');
+function update(){let term=q.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let okCat=category==='All'||c.dataset.cat===category,okText=c.dataset.title.toLowerCase().includes(term);c.style.display=okCat&&okText?'':'none';if(okCat&&okText)shown++});empty.style.display=shown?'none':'block'}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;update()}));
+document.getElementById('searchBtn').addEventListener('click',update);q.addEventListener('input',update);q.addEventListener('keydown',e=>{if(e.key==='Enter')update()});
+</script></body></html>
