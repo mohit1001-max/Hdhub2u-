@@ -524,7 +524,6 @@ $("bulkImportBtn").addEventListener("click", async () => {
 
     status.textContent = `${cleanMovies.length} movies successfully import ho gayi!`;
     $("bulkMovieData").value = "";
-    await loadMovies();
 
   } catch (error) {
     status.textContent = "Error: " + error.message;
