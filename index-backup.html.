@@ -1,1 +1,431 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore movie reviews, trailers, details and official legal viewing options for movies and series.">
+<title>HDHub2U | Movie Reviews, Trailers & Series Guide</title>
+<style>
+:root{--bg:#090b10;--panel:#141a25;--muted:#9aa6b8;--red:#ed3947;--line:#283142}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f7fb;font:15px Arial,sans-serif}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
+header{background:#0b0e15;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:65px;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:white;text-decoration:none}
+.logo b{color:var(--red)}
+a{color:#ff8992}
+button{cursor:pointer;border:0;border-radius:8px;background:var(--red);color:white;padding:11px 15px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#111824;color:white;border:1px solid #354054;border-radius:8px}
+textarea{min-height:90px}
+.hero{padding:45px 0;background:linear-gradient(120deg,#301b2a,#101827)}
+h1{font-size:clamp(32px,6vw,55px);margin:10px 0}
+.hero p{color:#c0c8d5;line-height:1.6}
+.search{display:flex;gap:10px;max-width:650px}
+.search input{flex:1}
+h2{font-size:22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter{background:#202838;border:1px solid var(--line)}
+.filter.active{background:#7b2634}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.poster{width:100%;height:220px;object-fit:cover;background:#273247}
+.no-poster{height:220px;display:grid;place-items:center;text-align:center;padding:12px;background:linear-gradient(140deg,#4b344d,#172337);font-weight:bold;font-size:20px}
+.meta{padding:12px}
+.meta h3{margin:0 0 8px}
+.meta p{font-size:12px;color:var(--muted);line-height:1.5}
+.tag{font-size:11px;color:#ff9da5}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.admin{margin:30px 0;padding:20px;background:#111824;border:1px solid var(--line);border-radius:12px}
+.hidden{display:none!important}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button{padding:8px 12px}
+.secondary{background:#344157}
+.danger{background:#9b2635}
+.status{color:#ff9da5;font-size:13px;min-height:20px}
+footer{padding:25px 0;color:var(--muted);border-top:1px solid var(--line);margin-top:35px;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.poster,.no-poster{height:180px}.search{flex-direction:column}.hero{padding:30px 0}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+<a class="logo" href="#">HD<b>Hub</b>2U</a>
+<div>
+<button id="loginBtn">Admin Login</button>
+<button id="logoutBtn" class="secondary hidden">Logout</button>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<p>DISCOVER · EXPLORE · WATCH LEGALLY</p>
+<h1>Find your next favourite story.</h1>
+<p>Explore movies, reviews, trailers and official viewing options.</p>
+<div class="search">
+<input id="search" placeholder="Search movies or series...">
+<button id="searchBtn">Search</button>
+</div>
+</div>
+</section>
+
+<main class="wrap">
+<h2>Explore Movies & Series</h2>
+<div class="filters">
+<button class="filter active" data-cat="All">All</button>
+<button class="filter" data-cat="Bollywood">Bollywood</button>
+<button class="filter" data-cat="Hollywood">Hollywood</button>
+<button class="filter" data-cat="South">South</button>
+<button class="filter" data-cat="Series">Web Series</button>
+</div>
+
+<div id="movieGrid" class="grid"></div>
+<p id="empty" class="status"></p>
+
+<section id="loginPanel" class="admin hidden">
+<h2>Admin Login</h2>
+<label>Email</label>
+<input id="email" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Your password">
+<button id="signInBtn">Login</button>
+<p id="loginStatus" class="status"></p>
+</section>
+
+<section id="adminPanel" class="admin hidden">
+<h2 id="formTitle">Add New Movie</h2>
+<form id="movieForm">
+<label>Movie / Series Name</label>
+<input id="movieName" required maxlength="100">
+
+<label>Release Year</label>
+<input id="year" type="number" min="1900" max="2100" required>
+
+<label>Category</label>
+<select id="category">
+<option>Bollywood</option>
+<option>Hollywood</option>
+<option>South</option>
+<option>Series</option>
+</select>
+
+<label>Genre</label>
+<input id="genre" placeholder="Drama, Action, Comedy...">
+
+<label>Poster Image URL (https)</label>
+<input id="poster" type="url" placeholder="https://example.com/poster.jpg">
+
+<label>Movie Description / Review</label>
+<textarea id="description" placeholder="Write movie details..."></textarea>
+
+<label>Official Trailer URL</label>
+<input id="trailer" type="url" placeholder="https://...">
+
+<label>Official Watching URL</label>
+<input id="watch" type="url" placeholder="https://...">
+
+<button type="submit" id="saveBtn">Publish Movie</button>
+<button type="button" id="cancelBtn" class="secondary hidden">Cancel Edit</button>
+</form>
+<p id="adminStatus" class="status"></p>
+<h2>Your Movies</h2>
+<div id="manageList"></div>
+</section>
+
+<section class="admin">
+<h2>About HDHub2U</h2>
+<p style="color:#aeb8c8;line-height:1.6">
+A movie discovery website for information, reviews, trailers and authorized viewing options. This website does not host copyrighted movie files.
+</p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+© 2026 HDHub2U · Movie information and authorized viewing links.
+<br><br>
+<a href="privacy.html">Privacy Policy</a>
+</div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCHm04GrK6F-pWOWzeXBhHFARlftaOuec0",
+  authDomain: "hdhub2u-4a111.firebaseapp.com",
+  projectId: "hdhub2u-4a111",
+  storageBucket: "hdhub2u-4a111.firebasestorage.app",
+  messagingSenderId: "584125046432",
+  appId: "1:584125046432:web:fa9f2d2d53d69adf2533c5",
+  measurementId: "G-3HXSRWZVHM"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let movies = [];
+let selectedCategory = "All";
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function safeUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" ? u.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function addText(parent, tag, value) {
+  const el = document.createElement(tag);
+  el.textContent = value || "";
+  parent.appendChild(el);
+  return el;
+}
+
+function renderMovies() {
+  const grid = $("movieGrid");
+  grid.replaceChildren();
+
+  const term = $("search").value.trim().toLowerCase();
+  const filtered = movies.filter(m => {
+    const categoryOK = selectedCategory === "All" || m.category === selectedCategory;
+    const textOK = (m.name || "").toLowerCase().includes(term);
+    return categoryOK && textOK;
+  });
+
+  $("empty").textContent = filtered.length ? "" : "No movies found.";
+
+  filtered.forEach(m => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const posterUrl = safeUrl(m.poster || "");
+    if (posterUrl) {
+      const img = document.createElement("img");
+      img.className = "poster";
+      img.src = posterUrl;
+      img.alt = m.name || "Movie poster";
+      img.loading = "lazy";
+      img.onerror = () => {
+        const fallback = document.createElement("div");
+        fallback.className = "no-poster";
+        fallback.textContent = m.name || "Movie";
+        img.replaceWith(fallback);
+      };
+      card.appendChild(img);
+    } else {
+      const fallback = document.createElement("div");
+      fallback.className = "no-poster";
+      fallback.textContent = m.name || "Movie";
+      card.appendChild(fallback);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    addText(meta, "h3", m.name);
+    addText(meta, "p", `${m.year || ""} · ${m.genre || ""} · ${m.category || ""}`);
+    addText(meta, "p", m.description || "");
+
+    const links = document.createElement("div");
+    links.className = "links";
+
+    const trailer = safeUrl(m.trailer || "");
+    const watch = safeUrl(m.watch || "");
+
+    if (trailer) {
+      const a = document.createElement("a");
+      a.href = trailer;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Official Trailer";
+      links.appendChild(a);
+    }
+
+    if (watch) {
+      const a = document.createElement("a");
+      a.href = watch;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Watch Officially";
+      links.appendChild(a);
+    }
+
+    meta.appendChild(links);
+    card.appendChild(meta);
+    grid.appendChild(card);
+  });
+}
+
+function renderManageList() {
+  const list = $("manageList");
+  list.replaceChildren();
+
+  movies.forEach(m => {
+    const row = document.createElement("div");
+    row.style.cssText = "padding:12px;border-bottom:1px solid #283142";
+
+    const name = document.createElement("strong");
+    name.textContent = `${m.name} (${m.year || ""})`;
+    row.appendChild(name);
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.className = "secondary";
+    edit.style.margin = "8px";
+    edit.addEventListener("click", () => startEdit(m));
+    row.appendChild(edit);
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "danger";
+    del.addEventListener("click", () => deleteMovie(m.id));
+    row.appendChild(del);
+
+    list.appendChild(row);
+  });
+}
+
+function resetForm() {
+  $("movieForm").reset();
+  editingId = null;
+  $("formTitle").textContent = "Add New Movie";
+  $("saveBtn").textContent = "Publish Movie";
+  $("cancelBtn").classList.add("hidden");
+}
+
+function startEdit(m) {
+  editingId = m.id;
+  $("movieName").value = m.name || "";
+  $("year").value = m.year || "";
+  $("category").value = m.category || "Bollywood";
+  $("genre").value = m.genre || "";
+  $("poster").value = m.poster || "";
+  $("description").value = m.description || "";
+  $("trailer").value = m.trailer || "";
+  $("watch").value = m.watch || "";
+  $("formTitle").textContent = "Edit Movie";
+  $("saveBtn").textContent = "Save Changes";
+  $("cancelBtn").classList.remove("hidden");
+  $("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteMovie(id) {
+  if (!currentUser) return;
+  if (!confirm("Delete this movie?")) return;
+
+  try {
+    await db.collection("movies").doc(id).delete();
+    $("adminStatus").textContent = "Movie deleted.";
+  } catch (e) {
+    $("adminStatus").textContent = "Delete failed: " + e.message;
+  }
+}
+
+$("movieForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!currentUser) return;
+
+  const data = {
+    name: $("movieName").value.trim(),
+    year: Number($("year").value),
+    category: $("category").value,
+    genre: $("genre").value.trim(),
+    poster: safeUrl($("poster").value.trim()),
+    description: $("description").value.trim(),
+    trailer: safeUrl($("trailer").value.trim()),
+    watch: safeUrl($("watch").value.trim()),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  if (!data.name) {
+    $("adminStatus").textContent = "Movie name is required.";
+    return;
+  }
+
+  try {
+    if (editingId) {
+      await db.collection("movies").doc(editingId).update(data);
+      $("adminStatus").textContent = "Movie updated!";
+    } else {
+      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("movies").add(data);
+      $("adminStatus").textContent = "Movie published!";
+    }
+    resetForm();
+  } catch (e) {
+    $("adminStatus").textContent = "Error: " + e.message;
+  }
+});
+
+$("cancelBtn").addEventListener("click", resetForm);
+
+$("loginBtn").addEventListener("click", () => {
+  $("loginPanel").classList.toggle("hidden");
+});
+
+$("signInBtn").addEventListener("click", async () => {
+  $("loginStatus").textContent = "";
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("email").value.trim(),
+      $("password").value
+    );
+  } catch (e) {
+    $("loginStatus").textContent = "Login failed. Check email and password.";
+  }
+});
+
+$("logoutBtn").addEventListener("click", () => auth.signOut());
+
+auth.onAuthStateChanged(user => {
+  currentUser = user;
+  $("loginBtn").classList.toggle("hidden", !!user);
+  $("logoutBtn").classList.toggle("hidden", !user);
+  $("loginPanel").classList.add("hidden");
+  $("adminPanel").classList.toggle("hidden", !user);
+
+  if (user) {
+    $("password").value = "";
+  } else {
+    resetForm();
+  }
+});
+
+db.collection("movies").onSnapshot(snapshot => {
+  movies = snapshot.docs.map(doc => ({id:doc.id, ...doc.data()}));
+  movies.sort((a,b) => (b.year || 0) - (a.year || 0));
+  renderMovies();
+  if (currentUser) renderManageList();
+}, error => {
+  $("empty").textContent = "Could not load movies. Check Firestore rules.";
+});
+
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedCategory = btn.dataset.cat;
+    renderMovies();
+  });
+});
+
+$("searchBtn").addEventListener("click", renderMovies);
+$("search").addEventListener("input", renderMovies);
+</script>
+</body>
+</html>
+
