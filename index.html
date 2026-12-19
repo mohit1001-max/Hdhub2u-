@@ -134,6 +134,21 @@ footer{padding:25px 0;color:var(--muted);border-top:1px solid var(--line);margin
 <button type="button" id="cancelBtn" class="secondary hidden">Cancel Edit</button>
 </form>
 <p id="adminStatus" class="status"></p>
+
+<h2>Bulk Movie Import (50 Movies)</h2>
+
+<textarea
+id="bulkMovieData"
+rows="10"
+placeholder="Yahan 50 movies ka JSON data paste karein...">
+</textarea>
+
+<button type="button" id="bulkImportBtn">
+Import 50 Movies
+</button>
+
+<p id="bulkStatus" class="status"></p>
+
 <h2>Your Movies</h2>
 <div id="manageList"></div>
 </section>
